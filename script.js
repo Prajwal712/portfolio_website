@@ -1,116 +1,144 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Preloader
+    const dismissPreloader = () => {
+        const preloader = document.getElementById('preloader');
+        if (preloader && !preloader.classList.contains('loaded')) {
+            preloader.classList.add('loaded');
+            document.body.classList.add('loaded');
+        }
+    };
+
     window.addEventListener('load', () => {
-        setTimeout(() => {
-            const preloader = document.getElementById('preloader');
-            if(preloader) {
-                preloader.classList.add('loaded');
-                document.body.classList.add('loaded');
-            }
-        }, 2500); // 2.5 second delay to let animation finish
+        setTimeout(dismissPreloader, 1100);
     });
+    // Fallback in case load event already fired or takes too long
+    setTimeout(dismissPreloader, 2500);
+
+    // Navbar scroll state & Scroll progress bar
+    const navbar = document.querySelector('.navbar');
+    const scrollProgress = document.getElementById('scroll-progress');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const trackedSections = document.querySelectorAll('header[id], section[id]');
+
+    const updateOnScroll = () => {
+        const scrollY = window.scrollY;
+
+        if (navbar) {
+            navbar.classList.toggle('scrolled', scrollY > 40);
+        }
+
+        if (scrollProgress) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+            scrollProgress.style.width = `${Math.min(progress, 100)}%`;
+        }
+
+        // Highlight active nav link
+        let currentSection = 'home';
+        trackedSections.forEach(section => {
+            const sectionTop = section.offsetTop - 140;
+            if (scrollY >= sectionTop) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+
+        navAnchors.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === `#${currentSection}`);
+        });
+    };
+
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    updateOnScroll();
 
     // Mobile Menu Toggle
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
     const links = document.querySelectorAll('.nav-links li');
 
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-
-        // Hamburger Animation
-        hamburger.classList.toggle('toggle');
-    });
-
-    // Close menu when clicking a link
-    links.forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            hamburger.classList.remove('toggle');
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('toggle');
         });
-    });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('toggle');
+            });
+        });
+    }
 
     // Smooth Scrolling for Anchor Links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-
             const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
+            if (!targetId || targetId === '#') return;
 
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth'
-                });
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth' });
             }
         });
     });
 
-    // Scroll Animation (Intersection Observer)
-    const observerOptions = {
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
+    // Scroll Animations (Intersection Observer)
+    const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('animate');
-                observer.unobserve(entry.target); // Only animate once
+                sectionObserver.unobserve(entry.target);
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.08 });
 
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => {
-        section.classList.add('fade-in-section'); // Add initial class for CSS to handle
-        observer.observe(section);
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('fade-in-section');
+        sectionObserver.observe(section);
     });
 
-    // Add CSS for animation dynamically or ensure it's in style.css
-    // Here we'll add a simple class to style.css logic via JS if needed, 
-    // but better to have it in CSS. Let's assume we might want to add some specific styles here if they weren't in CSS.
-    // For now, the 'animate' class will trigger transitions if we add them to CSS.
-    // Let's add the animation styles to the document head to ensure they exist.
-    const style = document.createElement('style');
-    style.innerHTML = `
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .fade-in-section.animate {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .hamburger.toggle .bar:nth-child(1) {
-            transform: rotate(-45deg) translate(-5px, 6px);
-        }
-        .hamburger.toggle .bar:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger.toggle .bar:nth-child(3) {
-            transform: rotate(45deg) translate(-5px, -6px);
-        }
-    `;
-    document.head.appendChild(style);
+    // Staggered Card Reveal
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const card = entry.target;
+                const delay = card.dataset.delay || '0';
+                setTimeout(() => {
+                    card.classList.add('animate');
+                }, Number(delay));
+                cardObserver.unobserve(card);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.projects-grid, .about-highlights, .contact-info').forEach(group => {
+        const cards = group.querySelectorAll('.project-card, .highlight-item, .contact-item');
+        cards.forEach((card, index) => {
+            card.classList.add('reveal-card');
+            card.dataset.delay = String((index % 3) * 90);
+            cardObserver.observe(card);
+        });
+    });
+
+    // Interactive Card Spotlight Effect
+    document.querySelectorAll('.project-card, .highlight-item').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+    });
 
     // Cursor Glow Effect
     const cursorGlow = document.querySelector('.cursor-glow');
-
-    // Initial position to center or hide
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        // Use requestAnimationFrame for smoother performance
-        requestAnimationFrame(() => {
-            cursorGlow.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+    if (cursorGlow) {
+        document.addEventListener('mousemove', (e) => {
+            requestAnimationFrame(() => {
+                cursorGlow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+            });
         });
-    });
+    }
 
     // Falling Stars / Comets Background Animation
     const canvas = document.getElementById('bg-canvas');
@@ -120,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
         canvas.height = window.innerHeight;
 
         let stars = [];
-        const numberOfStars = 50;
+        const numberOfStars = 55;
 
         class Star {
             constructor() {
@@ -128,18 +156,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             reset(initial = false) {
-                // Start from top or right side
                 if (initial) {
                     this.x = Math.random() * canvas.width * 1.5 - canvas.width * 0.2;
                     this.y = Math.random() * canvas.height * 1.5 - canvas.height * 0.5;
                 } else {
-                    // Spawn outside top-right area
                     if (Math.random() > 0.5) {
-                        // Spawn top
                         this.x = Math.random() * canvas.width * 1.5;
                         this.y = -100;
                     } else {
-                        // Spawn right
                         this.x = canvas.width + 100;
                         this.y = Math.random() * canvas.height;
                     }
@@ -147,19 +171,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 this.size = Math.random() * 2 + 0.5;
                 this.speed = Math.random() * 1.5 + 0.5;
-                this.length = Math.random() * 80 + 10;
+                this.length = Math.random() * 80 + 15;
                 this.color = Math.random() > 0.5 ? '#00d4ff' : '#7a28ff';
             }
 
             draw() {
-                // Create gradient for the tail
-                // Tail goes up-right from the head (x,y)
                 const tailX = this.x + this.length;
                 const tailY = this.y - this.length;
 
                 const gradient = ctx.createLinearGradient(this.x, this.y, tailX, tailY);
-                gradient.addColorStop(0, this.color); // Head
-                gradient.addColorStop(1, 'transparent'); // Tail end
+                gradient.addColorStop(0, this.color);
+                gradient.addColorStop(1, 'transparent');
 
                 ctx.beginPath();
                 ctx.strokeStyle = gradient;
@@ -171,11 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             update() {
-                // Move diagonal bottom-left
                 this.x -= this.speed;
                 this.y += this.speed;
 
-                // Reset if out of bounds (far left or far bottom)
                 if (this.x < -this.length * 2 || this.y > canvas.height + this.length * 2) {
                     this.reset();
                 }
@@ -194,7 +214,6 @@ document.addEventListener('DOMContentLoaded', () => {
         function animate() {
             requestAnimationFrame(animate);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
             stars.forEach(star => star.update());
         }
 
@@ -213,12 +232,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (phoneContact) {
         phoneContact.addEventListener('click', () => {
             const phoneNumber = phoneContact.getAttribute('data-number');
+            const numberEl = phoneContact.querySelector('p');
+            if (!phoneNumber || !numberEl) return;
+
             navigator.clipboard.writeText(phoneNumber).then(() => {
-                // Visual feedback
-                const originalText = phoneContact.querySelector('p').innerText;
-                phoneContact.querySelector('p').innerText = 'Copied!';
+                const originalText = phoneNumber;
+                numberEl.innerText = 'Copied to clipboard!';
+                numberEl.style.color = 'var(--primary-color)';
                 setTimeout(() => {
-                    phoneContact.querySelector('p').innerText = originalText;
+                    numberEl.innerText = originalText;
+                    numberEl.style.color = '';
                 }, 2000);
             }).catch(err => {
                 console.error('Failed to copy text: ', err);

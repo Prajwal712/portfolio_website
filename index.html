@@ -14,6 +14,7 @@
 </head>
 
 <body>
+    <div class="scroll-progress" id="scroll-progress"></div>
     <!-- Preloader -->
     <div id="preloader">
         <div class="loader-content">
@@ -42,30 +43,38 @@
     </nav>
 
     <header id="home" class="hero">
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
         <div class="container hero-container">
             <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>CSE Undergraduate @ IIT Jodhpur</span>
+                </div>
                 <h1 class="hero-title">Hello, I'm <span class="highlight">Prajwal Pathade</span></h1>
-                <p class="hero-education">Computer Science Engineering @ IIT Jodhpur</p>
-                <p class="hero-subtitle">Software Engineer & Systems Enthusiast</p>
+                <p class="hero-subtitle">Software Engineer &amp; Systems Enthusiast</p>
+                <p class="hero-description">Building resilient security tools, high-performance C++ systems, and deep learning pipelines.</p>
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#projects" class="btn btn-primary"><span>View My Work</span> <i class="fas fa-arrow-right"></i></a>
                     <a href="#contact" class="btn btn-outline">Contact Me</a>
                 </div>
                 <div class="social-links">
-                    <a href="https://linkedin.com/in/prajwal-pathade-46a599315" target="_blank" aria-label="LinkedIn"><i
+                    <a href="https://linkedin.com/in/prajwal-pathade-46a599315" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i
                             class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/Prajwal712" target="_blank" aria-label="GitHub"><i
+                    <a href="https://github.com/Prajwal712" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i
                             class="fab fa-github"></i></a>
-                    <a href="https://leetcode.com/u/Prajwal_Pathade7/" target="_blank" aria-label="LeetCode"><i
+                    <a href="https://leetcode.com/u/Prajwal_Pathade7/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode"><i
                             class="fas fa-laptop-code"></i></a>
-                    <a href="https://codeforces.com/profile/prajwal7" target="_blank" aria-label="Codeforces"><i
+                    <a href="https://codeforces.com/profile/prajwal7" target="_blank" rel="noopener noreferrer" aria-label="Codeforces" title="Codeforces"><i
                             class="fas fa-chart-simple"></i></a>
-                    <a href="https://www.instagram.com/prajwal_pathade_/" target="_blank" aria-label="Instagram"><i
+                    <a href="https://www.instagram.com/prajwal_pathade_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i
                             class="fab fa-instagram"></i></a>
                 </div>
             </div>
-
         </div>
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+            <span class="mouse"><span class="wheel"></span></span>
+        </a>
     </header>
 
     <section id="about" class="section about">
@@ -137,17 +146,19 @@
                             <li>Gemini AI (2.0-flash) as final arbiter — synthesizes all threat data into one definitive verdict.</li>
                             <li>Distributed backend with Nginx load balancer, Redis cache &amp; Docker multi-replica support.</li>
                         </ul>
-                        <div class="project-links">
-                            <a href="https://github.com/Prajwal712/SentinelLink" target="_blank"
-                                class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-badge">JavaScript</span>
-                            <span class="tech-badge">Chrome Extension</span>
-                            <span class="tech-badge">Node.js</span>
-                            <span class="tech-badge">Gemini AI</span>
-                            <span class="tech-badge">Redis</span>
-                            <span class="tech-badge">Docker</span>
+                        <div class="project-footer">
+                            <div class="project-links">
+                                <a href="https://github.com/Prajwal712/SentinelLink" target="_blank" rel="noopener noreferrer"
+                                    class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Chrome Extension</span>
+                                <span class="tech-badge">Node.js</span>
+                                <span class="tech-badge">Gemini AI</span>
+                                <span class="tech-badge">Redis</span>
+                                <span class="tech-badge">Docker</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -162,14 +173,16 @@
                             <li>Delta-prediction strategy with physics-informed loss function.</li>
                             <li>Domain-aware feature engineering (ventilation coeff, rain mask).</li>
                         </ul>
-                        <div class="project-links">
-                            <a href="https://github.com/tahseenparray1/AISE-Pollution" target="_blank"
-                                class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">PyTorch</span>
-                            <span class="tech-badge">Deep Learning</span>
+                        <div class="project-footer">
+                            <div class="project-links">
+                                <a href="https://github.com/tahseenparray1/AISE-Pollution" target="_blank" rel="noopener noreferrer"
+                                    class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">PyTorch</span>
+                                <span class="tech-badge">Deep Learning</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -184,17 +197,19 @@
                             <li>Integration with Gmail API via OAuth2 (SMTP, IMAP).</li>
                             <li>Advanced encryption layer for future-proof communication.</li>
                         </ul>
-                        <div class="project-links">
-                            <a href="https://quant-crypt-sih.vercel.app/" target="_blank" class="btn-sm">Live Demo</a>
-                            <a href="https://youtu.be/mxG2GqLsvGM" target="_blank" class="btn-sm">Video</a>
-                            <a href="https://github.com/Prajwal712/Quant_Crypt_SIH" target="_blank"
-                                class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">PQC (Kyber)</span>
-                            <span class="tech-badge">Qt (PySide6)</span>
-                            <span class="tech-badge">Gmail API</span>
+                        <div class="project-footer">
+                            <div class="project-links">
+                                <a href="https://quant-crypt-sih.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-sm"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                <a href="https://youtu.be/mxG2GqLsvGM" target="_blank" rel="noopener noreferrer" class="btn-sm"><i class="fas fa-play"></i> Video</a>
+                                <a href="https://github.com/Prajwal712/Quant_Crypt_SIH" target="_blank" rel="noopener noreferrer"
+                                    class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">PQC (Kyber)</span>
+                                <span class="tech-badge">Qt (PySide6)</span>
+                                <span class="tech-badge">Gmail API</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -209,15 +224,17 @@
                             <li>Interactive GUI using SDL2 for visualization.</li>
                             <li>Achieved 10x speedup using k-d trees for datasets >1,00,000 points.</li>
                         </ul>
-                        <div class="project-links">
-                            <a href="https://youtu.be/HUJq90Hpbcc" target="_blank" class="btn-sm">Demo</a>
-                            <a href="https://github.com/Prajwal712/Fast_NN_Search" target="_blank"
-                                class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-badge">C++</span>
-                            <span class="tech-badge">SDL2</span>
-                            <span class="tech-badge">Data Structures</span>
+                        <div class="project-footer">
+                            <div class="project-links">
+                                <a href="https://youtu.be/HUJq90Hpbcc" target="_blank" rel="noopener noreferrer" class="btn-sm"><i class="fas fa-play"></i> Demo</a>
+                                <a href="https://github.com/Prajwal712/Fast_NN_Search" target="_blank" rel="noopener noreferrer"
+                                    class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">C++</span>
+                                <span class="tech-badge">SDL2</span>
+                                <span class="tech-badge">Data Structures</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -232,14 +249,16 @@
                             <li>High-quality image generation via Pollinations AI.</li>
                             <li>Automated one-click publishing via Instagram Graph API.</li>
                         </ul>
-                        <div class="project-links">
-                            <a href="https://github.com/Prajwal712/AIGram" target="_blank"
-                                class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">Gemini API</span>
-                            <span class="tech-badge">Instagram API</span>
+                        <div class="project-footer">
+                            <div class="project-links">
+                                <a href="https://github.com/Prajwal712/AIGram" target="_blank" rel="noopener noreferrer"
+                                    class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Gemini API</span>
+                                <span class="tech-badge">Instagram API</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -254,11 +273,17 @@
                             <li>Handled large-scale multi-class classification and transfer learning.</li>
                             <li>Achieved a competitive macro F1 score (0.748) under strict 24-hour time constraints.</li>
                         </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">PyTorch</span>
-                            <span class="tech-badge">Computer Vision</span>
-                            <span class="tech-badge">ConvNeXt</span>
+                        <div class="project-footer">
+                            <div class="project-links">
+                                <a href="https://github.com/Prajwal712/otaku_ai_dojo" target="_blank" rel="noopener noreferrer"
+                                    class="btn-sm btn-outline-sm"><i class="fab fa-github"></i> Code</a>
+                            </div>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">PyTorch</span>
+                                <span class="tech-badge">Computer Vision</span>
+                                <span class="tech-badge">ConvNeXt</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -273,17 +298,26 @@
             <div class="contact-wrapper">
                 <div class="contact-info">
                     <a href="mailto:b24cs1055@iitj.ac.in" class="contact-item interactive">
-                        <i class="fas fa-envelope"></i>
-                        <p>b24cs1055@iitj.ac.in</p>
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <span class="contact-label">Email</span>
+                            <p>b24cs1055@iitj.ac.in</p>
+                        </div>
                     </a>
                     <div class="contact-item interactive" id="phone-contact" data-number="+91 9049555518"
                         title="Click to copy">
-                        <i class="fas fa-phone"></i>
-                        <p>+91 9049555518</p>
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-details">
+                            <span class="contact-label">Phone <span class="copy-hint">(Click to copy)</span></span>
+                            <p>+91 9049555518</p>
+                        </div>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <p>SambhajiNagar , Maharashtra , India</p>
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-details">
+                            <span class="contact-label">Location</span>
+                            <p>SambhajiNagar, Maharashtra, India</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -291,8 +325,13 @@
     </section>
 
     <footer class="footer">
-        <div class="container">
+        <div class="container footer-container">
             <p>&copy; 2024 Prajwal Pathade. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://github.com/Prajwal712" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/prajwal-pathade-46a599315" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#home" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+            </div>
         </div>
     </footer>
 
